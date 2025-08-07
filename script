@@ -1,0 +1,77 @@
+-- credit: gghiza07, gghiza07.1
+-- I quickly remake UI some features that were removed will be brought back such as: mutioption(dropdown) Why? Because there is a problem when running the script Ui Not loading
+
+-- load ui library 
+local Ui = loadstring(game:HttpGet("https://raw.githubusercontent.com/gghiza07/Ui-library/refs/heads/main/Ui.lua"))()
+
+-- Create a new window
+local Window = Ui:CreateWindow({
+    Name = "Case Rolling RNG",
+    FileFolder = "CR_RNG",
+    SaveSetting = true,
+    Keyconfig = {
+        Keyopen = true, -- keyopen = key system
+        Key = "v3mEnZ9NwqSgtW0p5X",
+        Linkcopiekey = "https://t.me/bloxscripts",
+        FileName = "Folder test"
+    },
+    Iconconfig = {
+        Image = "rbxthumb://type=Asset&id=1234567890&w=420&h=420" -- change image button on/off ui (delete only numbers such as: rbxthumb://type=Asset&id=9876543210&w=420&h=420)
+    }
+})
+
+-- Create a tab
+local MainTab = Window:CreateTab("Main")
+
+-- Add a section to the tab
+local MainSection = MainTab:AddSection("Main Features")
+
+-- Add a toggle
+MainSection:AddToggle({
+    Name = "Enable Teleport",
+    Default = false,
+    Callback = function(state)
+        if state then
+            -- Генерация нового ID для текущего цикла
+            _G.TeleportEnabled = (_G.TeleportEnabled or 0) + 1
+            local currentId = _G.TeleportEnabled
+            
+            -- Запуск цикла в отдельном потоке
+            spawn(function()
+                while currentId == _G.TeleportEnabled do
+                    pcall(function()
+                        local character = game.Players.LocalPlayer.Character
+                        if character and character:FindFirstChild("HumanoidRootPart") then
+                            character.HumanoidRootPart.CFrame = CFrame.new(159.928, 570.659, -845.518)
+                        end
+                    end)
+                    wait(1)
+                end
+            end)
+        else
+            -- Инвалидация ID для остановки цикла
+            _G.TeleportEnabled = (_G.TeleportEnabled or 0) + 1
+        end
+    end
+})
+
+-- Add a button
+
+
+-- Add a dropdown
+
+
+
+-- Add a label
+MainSection:AddLabel({
+    Name = "Info",
+    Text = "https://t.me/bloxscripts"
+})
+
+-- Set a background image ↓ if you lazy set it in ui
+-- Window:SetBackground("1234567890")
+
+-- Set a video background ↓ if you lazy set it in ui
+-- Window:SetVideoBackground("9876543210")
+
+print("UI Loaded Successfully!") -- it debug if u need delete it you can
